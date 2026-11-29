@@ -12,14 +12,16 @@
     />
   </head>
   <body>
-    <div class="announcement-banner">
-      📢 Activity registration is open until the end of the month. Don't lose your spot!
-    </div>
+    <div id="announcement-banners" aria-live="polite"></div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
         <div id="user-status">
+          <button id="announcements-button" class="icon-button hidden" aria-haspopup="dialog">
+            <span class="user-icon" aria-hidden="true">📢</span>
+            <span>Announcements</span>
+          </button>
           <button id="login-button" class="icon-button">
             <span class="user-icon">👤</span>
             <span>Login</span>
@@ -134,6 +136,49 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <!-- Announcements Management Modal -->
+    <div id="announcements-modal" class="modal hidden">
+      <div
+        class="modal-content announcements-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="announcements-title"
+      >
+        <button type="button" class="close-announcements-modal" aria-label="Close announcements dialog">&times;</button>
+        <div class="announcements-header">
+          <h3 id="announcements-title">📢 Manage Announcements</h3>
+          <button type="button" id="new-announcement-button" class="primary-action">+ New announcement</button>
+        </div>
+
+        <form id="announcement-form" class="hidden" novalidate>
+          <h4 id="announcement-form-title">New announcement</h4>
+          <input type="hidden" id="announcement-id" value="" />
+          <div class="form-group">
+            <label for="announcement-message">Message <span class="required" aria-hidden="true">*</span></label>
+            <textarea id="announcement-message" rows="3" maxlength="500" required placeholder="What would you like to tell everyone?"></textarea>
+            <small id="announcement-message-count" class="field-hint">0 / 500</small>
+          </div>
+          <div class="date-row">
+            <div class="form-group">
+              <label for="announcement-start">Start date <span class="field-hint">(optional)</span></label>
+              <input type="date" id="announcement-start" />
+            </div>
+            <div class="form-group">
+              <label for="announcement-expiration">Expiration date <span class="required" aria-hidden="true">*</span></label>
+              <input type="date" id="announcement-expiration" required />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-announcement-button" class="secondary-action">Cancel</button>
+            <button type="submit" id="save-announcement-button" class="primary-action">Save</button>
+          </div>
+        </form>
+
+        <div id="announcements-message" class="hidden message" role="status"></div>
+        <ul id="announcements-list" class="announcements-list" aria-label="Announcements"></ul>
       </div>
     </div>
 
